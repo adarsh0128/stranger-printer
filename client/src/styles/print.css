@@ -1,0 +1,47 @@
+/* Print stylesheet: optimized for 58mm thermal paper & standard browser print */
+
+.print-only-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: 58mm auto;
+    margin: 3mm 2mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Hide all interactive UI, header, footer, grain, upload sections */
+  .no-print,
+  .paper-grain::before {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+    width: 54mm;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 4mm 2mm;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'IBM Plex Mono', monospace !important;
+  }
+
+  .print-only-sheet img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: grayscale(100%) contrast(1.15);
+    border: 1px solid #000000;
+    page-break-inside: avoid;
+  }
+}
